@@ -1,0 +1,26 @@
+{
+  "name": "fleetpulse-configure-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FleetPulse: Real-time fleet tracking, geofencing, and CAN-bus vehicle health intelligence built for Condense (Configure 2026 Hackathon)",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c cyan,magenta \"npm run dev -w @fleetpulse/backend\" \"npm run dev -w @fleetpulse/frontend\"",
+    "build": "npm run build -w @fleetpulse/shared && npm run build -w @fleetpulse/transform && npm run build -w @fleetpulse/simulator && npm run build -w @fleetpulse/backend && npm run build -w @fleetpulse/frontend",
+    "start": "npm run build && npm run start -w @fleetpulse/backend",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "transform:start": "npm run start -w @fleetpulse/transform",
+    "simulator:start": "npm run start -w @fleetpulse/simulator",
+    "typecheck": "tsc -b packages/shared packages/transform packages/simulator packages/backend"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

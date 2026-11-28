@@ -1,0 +1,23 @@
+{
+  "name": "@fleetpulse/backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsx watch src/server.ts",
+    "start": "node ./dist/server.js"
+  },
+  "dependencies": {
+    "@fleetpulse/shared": "*",
+    "@fleetpulse/simulator": "*",
+    "@fleetpulse/transform": "*",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0"
+  }
+}
